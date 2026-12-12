@@ -12,7 +12,7 @@ set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG")
 set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG")
 
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(LIBUSB REQUIRED libusb-1.0)
+pkg_check_modules(LIBUSB REQUIRED IMPORTED_TARGET libusb-1.0)
 
 find_path(CRYPTOPP_INCLUDE_DIR cryptopp/cryptlib.h
     PATHS /usr/local/include /usr/include
@@ -62,7 +62,7 @@ add_subdirectory(src)
 
 add_library(odin4_static STATIC ${ODIN4_CORE_SOURCES})
 target_include_directories(odin4_static PUBLIC $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>)
-target_include_directories(odin4_static PRIVATE ${CMAKE_SOURCE_DIR}/src ${LIBUSB_INCLUDE_DIRS})
+target_include_directories(odin4_static PRIVATE ${CMAKE_SOURCE_DIR}/src)
 
 add_library(odin4_shared SHARED ${ODIN4_CORE_SOURCES})
 set_target_properties(odin4_shared PROPERTIES 
@@ -71,7 +71,7 @@ set_target_properties(odin4_shared PROPERTIES
     SOVERSION "${ODIN_SOVERSION}"
 )
 target_include_directories(odin4_shared PUBLIC $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>)
-target_include_directories(odin4_shared PRIVATE ${CMAKE_SOURCE_DIR}/src ${LIBUSB_INCLUDE_DIRS})
+target_include_directories(odin4_shared PRIVATE ${CMAKE_SOURCE_DIR}/src)
 
 foreach(target odin4_static odin4_shared)
     if (CRYPTOPP_USE_STATIC)
@@ -82,8 +82,7 @@ foreach(target odin4_static odin4_shared)
         target_link_directories(${target} PRIVATE ${CRYPTOPP_LIBRARY_DIRS})
         target_link_libraries(${target} PRIVATE ${CRYPTOPP_LIBRARIES})
     endif()
-    target_link_directories(${target} PRIVATE ${LIBUSB_LIBRARY_DIRS})
-    target_link_libraries(${target} PRIVATE ${LIBUSB_LIBRARIES} lz4_lib)
+    target_link_libraries(${target} PRIVATE PkgConfig::LIBUSB lz4_lib)
 endforeach()
 
 add_executable(odin4 src/cli/main.cpp)

@@ -155,6 +155,13 @@ Install `qt` as well to build the optional GUI. If Qt is installed, add `-DCMAKE
 
 Upon successful compilation, the `odin4` executable will be located in the `build/` directory.
 
+For a CLI-only build on macOS, use:
+
+```bash
+cmake -S . -B build-macos-arm64 -G Ninja -DCMAKE_BUILD_TYPE=Release -DODIN4_BUILD_GUI=OFF
+cmake --build build-macos-arm64 --parallel "$(sysctl -n hw.ncpu)"
+```
+
 ## Usage
 
 The `odin4` tool is operated via the command line. Here are the available options and common usage examples.
