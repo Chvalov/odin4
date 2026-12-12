@@ -14,9 +14,8 @@ set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG")
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(LIBUSB REQUIRED libusb-1.0)
 
-find_path(CRYPTOPP_INCLUDE_DIR cryptlib.h
+find_path(CRYPTOPP_INCLUDE_DIR cryptopp/cryptlib.h
     PATHS /usr/local/include /usr/include
-    PATH_SUFFIXES cryptopp crypto++
 )
 
 set(_OLD_CMAKE_FIND_LIBRARY_SUFFIXES ${CMAKE_FIND_LIBRARY_SUFFIXES})

@@ -24,7 +24,7 @@ jobs:
           set -euo pipefail
 
           brew install cmake ninja pkg-config libusb cryptopp
-          echo "CMAKE_PREFIX_PATH=$(brew --prefix);$(brew --prefix cryptopp)" >> "$GITHUB_ENV"
+          echo "CMAKE_PREFIX_PATH=$(brew --prefix):$(brew --prefix cryptopp)" >> "$GITHUB_ENV"
           echo "PKG_CONFIG_PATH=$(brew --prefix)/lib/pkgconfig:$(brew --prefix libusb)/lib/pkgconfig:$(brew --prefix cryptopp)/lib/pkgconfig" >> "$GITHUB_ENV"
 
       - name: Build and test
