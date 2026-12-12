@@ -83,6 +83,7 @@ foreach(target odin4_static odin4_shared)
         target_link_directories(${target} PRIVATE ${CRYPTOPP_LIBRARY_DIRS})
         target_link_libraries(${target} PRIVATE ${CRYPTOPP_LIBRARIES})
     endif()
+    target_link_directories(${target} PRIVATE ${LIBUSB_LIBRARY_DIRS})
     target_link_libraries(${target} PRIVATE ${LIBUSB_LIBRARIES} lz4_lib)
 endforeach()
 
