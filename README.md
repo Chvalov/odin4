@@ -5,7 +5,7 @@
 <h1 align="center">odin4</h1>  
   
 <p align="center">  
-  Modern Samsung firmware flashing tool for Linux  
+  Modern Samsung firmware flashing tool for Linux and macOS (Apple Silicon)
 </p>  
   
 <p align="center">  
@@ -66,7 +66,7 @@
 
 ## Overview
 
-**odin4** is a modern, open-source Samsung firmware flashing tool specifically designed for Linux environments. It provides a clean, correct, and robust implementation of the Thor USB protocol, offering a reliable alternative for Samsung device maintenance and development workflows on Linux.
+**odin4** is a modern, open-source Samsung firmware flashing tool for Linux, with native ARM64 builds for macOS. It provides a clean, correct, and robust implementation of the Thor USB protocol, offering a reliable alternative for Samsung device maintenance and development workflows.
 
 The project emphasizes:
 
@@ -78,7 +78,7 @@ The project emphasizes:
 
 ## Why odin4?
 
-- Works natively on Linux (no Wine needed)
+- Works natively on Linux and macOS (Apple Silicon)
 - Open-source and auditable
 - Safer validation system
 - Better logging and debugging tools
@@ -121,7 +121,7 @@ The tool is designed to be non-destructive and explicitly avoids high-risk opera
 
 ## Getting Started
 
-To use odin4, you will need to build it from source on your Linux system.
+To use odin4, build it from source on Linux or macOS.
 
 ### Dependencies
 
@@ -131,6 +131,14 @@ Ensure you have the following packages installed on your system:
 sudo apt-get update
 sudo apt-get install -y cmake ninja-build zip make pkg-config g++ libusb-1.0-0-dev libcrypto++-dev
 ```
+
+On Apple Silicon, install the dependencies with Homebrew:
+
+```bash
+brew install cmake ninja pkg-config libusb cryptopp
+```
+
+Install `qt` as well to build the optional GUI. If Qt is installed, add `-DCMAKE_PREFIX_PATH="$(brew --prefix);$(brew --prefix qt)"` to the CMake configure command.
 
 ### Building from Source
 
